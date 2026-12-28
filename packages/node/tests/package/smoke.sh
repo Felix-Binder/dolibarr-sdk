@@ -23,5 +23,5 @@ export const isMissing = (e: unknown): boolean => e instanceof DolibarrApiError 
 // @ts-expect-error the declarations must be resolved, not fall back to any
 export const wrong: Promise<number> = load(new Dolibarr({ url: 'http://localhost' }));
 TS
-"$root/node_modules/.bin/tsc" --noEmit --strict --target es2024 --module nodenext --types "" index.ts
+"$root/../../node_modules/.bin/tsc" --noEmit --strict --target es2024 --module nodenext --types "" index.ts
 echo "package ok: $(du -k ./*.tgz | cut -f1) KB"

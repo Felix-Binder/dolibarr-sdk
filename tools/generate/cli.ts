@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { emitAll } from './emit.ts';
 import { loadManifest } from './manifest.ts';
 
-const root = join(import.meta.dirname, '../../src/generated');
+const root = join(import.meta.dirname, '../../packages/node/src/generated');
 const files = emitAll(loadManifest());
 
 if (process.argv.includes('--check')) {
@@ -22,5 +22,5 @@ if (process.argv.includes('--check')) {
     mkdirSync(dirname(join(root, file)), { recursive: true });
     writeFileSync(join(root, file), code);
   }
-  console.log(`Wrote ${files.size} files to src/generated`);
+  console.log(`Wrote ${files.size} files to packages/node/src/generated`);
 }

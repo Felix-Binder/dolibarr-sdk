@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { loadManifest, parseManifest } from '../../tools/generate/manifest.ts';
+import { loadManifest, parseManifest } from '../generate/manifest.ts';
 
 const manifest = loadManifest();
 

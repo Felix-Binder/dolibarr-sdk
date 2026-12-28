@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { loadManifest } from '../../tools/generate/manifest.ts';
-import { buildModel, methodName, resourceKey } from '../../tools/generate/naming.ts';
+import { loadManifest } from '../generate/manifest.ts';
+import { buildModel, methodName, resourceKey } from '../generate/naming.ts';
 
 const manifest = loadManifest();
 const model = buildModel(manifest);

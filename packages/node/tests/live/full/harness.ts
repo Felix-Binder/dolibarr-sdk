@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import type { Dolibarr } from '../../../src/index.ts';
-import { loadManifest, type ManifestRoute } from '../../../tools/generate/manifest.ts';
-import { buildModel } from '../../../tools/generate/naming.ts';
-import { fieldType, returnType } from '../../../tools/generate/types.ts';
+import { loadManifest, type ManifestRoute } from '../../../../../tools/generate/manifest.ts';
+import { buildModel } from '../../../../../tools/generate/naming.ts';
+import { fieldType, returnType } from '../../../../../tools/generate/types.ts';
 
 export interface Outcome {
   ok: boolean;

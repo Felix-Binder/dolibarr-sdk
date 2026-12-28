@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { loadManifest } from '../../tools/generate/manifest.ts';
-import { ENTITY_BY_RESOURCE, fieldType, inputType, returnType } from '../../tools/generate/types.ts';
+import { loadManifest } from '../generate/manifest.ts';
+import { ENTITY_BY_RESOURCE, fieldType, inputType, returnType } from '../generate/types.ts';
 
 const manifest = loadManifest();
 const entities = new Set(Object.keys(manifest.entities));

@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs';
-import type { HttpMethod } from '../../src/http.ts';
 
 export interface ManifestParam {
   name: string;
@@ -13,7 +12,7 @@ export interface ManifestRoute {
   resource: string;
   /** PHP method, e.g. `postLine`. */
   method: string;
-  verb: HttpMethod;
+  verb: 'GET' | 'POST' | 'PUT' | 'DELETE';
   path: string;
   public: boolean;
   params: ManifestParam[];

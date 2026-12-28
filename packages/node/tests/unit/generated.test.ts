@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { emitAll } from '../../tools/generate/emit.ts';
-import { loadManifest } from '../../tools/generate/manifest.ts';
+import { emitAll } from '../../../../tools/generate/emit.ts';
+import { loadManifest } from '../../../../tools/generate/manifest.ts';
 
 const root = join(import.meta.dirname, '../../src/generated');
 

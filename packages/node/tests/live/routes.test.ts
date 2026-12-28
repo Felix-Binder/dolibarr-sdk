@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Dolibarr, DolibarrApiError } from '../../src/index.ts';
-import { loadManifest } from '../../tools/generate/manifest.ts';
+import { loadManifest } from '../../../../tools/generate/manifest.ts';
 import { url } from './env.ts';
 
 // Dolibarr resolves the route before it checks the key: 401 proves that the

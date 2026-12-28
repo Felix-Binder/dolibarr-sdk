@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Dolibarr } from '../../src/index.ts';
-import { loadManifest } from '../../tools/generate/manifest.ts';
-import { buildModel } from '../../tools/generate/naming.ts';
+import { loadManifest } from '../../../../tools/generate/manifest.ts';
+import { buildModel } from '../../../../tools/generate/naming.ts';
 import { fakeFetch, json } from './helpers.ts';
 
 type AnyResource = Record<string, (...args: unknown[]) => Promise<unknown>>;

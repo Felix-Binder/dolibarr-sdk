@@ -1,50 +1,19 @@
 {
-  "name": "@felix-binder/dolibarr-sdk",
-  "version": "0.1.0",
-  "description": "Typed Node.js SDK for the complete Dolibarr REST API",
+  "name": "dolibarr-sdk-repo",
+  "private": true,
   "type": "module",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    }
-  },
-  "files": [
-    "dist"
-  ],
-  "sideEffects": false,
   "engines": {
     "node": ">=24"
   },
-  "scripts": {
-    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
-    "prepack": "npm run build",
-    "typecheck": "tsc",
-    "test": "node --test \"tests/unit/**/*.test.ts\"",
-    "test:live": "node --env-file-if-exists=.env.test.local --test \"tests/live/**/*.test.ts\"",
-    "generate": "node tools/generate/cli.ts",
-    "test:package": "tests/package/smoke.sh"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Felix-Binder/dolibarr-sdk.git"
-  },
-  "keywords": [
-    "dolibarr",
-    "sdk",
-    "erp",
-    "crm",
-    "api",
-    "typescript"
+  "workspaces": [
+    "packages/node"
   ],
-  "author": "Felix Binder",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/Felix-Binder/dolibarr-sdk/issues"
-  },
-  "homepage": "https://github.com/Felix-Binder/dolibarr-sdk#readme",
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com/Felix-Binder"
+  "scripts": {
+    "generate": "node tools/generate/cli.ts",
+    "typecheck": "tsc && npm run typecheck --workspaces",
+    "test": "node --test \"tools/tests/*.test.ts\" && npm test --workspaces",
+    "test:live": "npm run test:live --workspaces",
+    "test:package": "npm run test:package --workspaces"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",

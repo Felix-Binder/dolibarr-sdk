@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DolibarrApiError } from '../../src/index.ts';
-import { loadManifest } from '../../tools/generate/manifest.ts';
-import { buildModel } from '../../tools/generate/naming.ts';
+import { loadManifest } from '../../../../tools/generate/manifest.ts';
+import { buildModel } from '../../../../tools/generate/naming.ts';
 import { connect, needsKey } from './env.ts';
 
 test('status reports the supported version', { skip: needsKey }, async () => {
