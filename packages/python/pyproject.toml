@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
@@ -7,6 +7,8 @@ name = "dolibarr-sdk"
 version = "0.1.0"
 description = "Typed Python SDK for the complete Dolibarr REST API"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = ["httpx>=0.27,<1"]
 authors = [{ name = "Felix Binder" }]
@@ -24,7 +26,7 @@ dev = ["build", "mypy>=1.13", "pytest>=8"]
 packages = ["src/dolibarr_sdk"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "README.md", "CHANGELOG.md"]
+include = ["src", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests/unit"]

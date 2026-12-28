@@ -38,7 +38,7 @@
     "typescript"
   ],
   "author": "Felix Binder",
-  "license": "ISC",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/Felix-Binder/dolibarr-sdk/issues"
   },

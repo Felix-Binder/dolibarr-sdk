@@ -129,3 +129,7 @@ await writeFile(file.filename, Buffer.from(file.content, 'base64'));
 ```ts
 const things = await dolibarr.request<Thing[]>('GET', '/mymodule/things', { query: { limit: 5 } });
 ```
+
+## Lizenz
+
+[MIT](LICENSE)

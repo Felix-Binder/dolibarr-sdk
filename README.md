@@ -67,3 +67,7 @@ Ein Commit zählt für ein Paket, wenn er Dateien in dessen Ordner ändert.
 1. Liste aus einem laufenden Container holen (liest nur): `docker exec -i <container> php < tools/extract-routes.php > spec/dolibarr-<version>.json`
 2. Dateinamen in `tools/generate/manifest.ts` und Zahlen in den Tests anpassen.
 3. `npm run generate` und alle Tests ausführen.
+
+## Lizenz
+
+[MIT](LICENSE)

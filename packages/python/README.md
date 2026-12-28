@@ -125,3 +125,7 @@ Path(file["filename"]).write_bytes(base64.b64decode(file["content"]))
 ```python
 things = dolibarr.request("GET", "/mymodule/things", query={"limit": 5})
 ```
+
+## Lizenz
+
+[MIT](LICENSE)
