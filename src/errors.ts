@@ -40,8 +40,11 @@ export class DolibarrConnectionError extends DolibarrError {
 }
 
 function describe(body: unknown): string {
-  const message = (body as { error?: { message?: unknown } } | null | undefined)?.error?.message;
-  if (typeof message === 'string') return message;
+  const error = (body as { error?: Record<string, unknown> } | null | undefined)?.error;
+  if (typeof error?.message === 'string') {
+    const details = Object.entries(error).flatMap(([key, value]) => (/^\d+$/.test(key) && value ? [String(value)] : []));
+    return details.length > 0 ? `${error.message} (${[...new Set(details)].join(', ')})` : error.message;
+  }
   if (typeof body !== 'string') return '';
   const text = body.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
   return text.length > 300 ? `${text.slice(0, 300)}…` : text;

@@ -76,6 +76,9 @@ for (const [php, ts] of Object.entries({
   'Recruitments.indexCandidature': 'RecruitmentCandidature[]',
   'Recruitments.indexJobPosition': 'RecruitmentJobPosition[]',
   'Users.getInfo': 'User',
+  // Documented as int, but Dolibarr passes the string of its database driver through.
+  'BankAccounts.updateLine': 'number | string',
+  'Tickets.postNewMessage': 'number | string',
   'Setup.getListOfCountries': 'unknown',
 })) {
   test(`return of ${php} → ${ts}`, () => {

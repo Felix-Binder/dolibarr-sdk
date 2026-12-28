@@ -81,7 +81,7 @@ export class TicketsResource {
   }
 
   /** `POST /tickets/newmessage` */
-  async createNewMessage(body: RawBody, options?: RequestOptions): Promise<number> {
+  async createNewMessage(body: RawBody, options?: RequestOptions): Promise<number | string> {
     return this.#http.request({ method: 'POST', path: '/tickets/newmessage', body }, options);
   }
 

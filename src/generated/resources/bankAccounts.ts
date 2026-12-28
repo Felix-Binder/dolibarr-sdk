@@ -138,7 +138,7 @@ export class BankAccountsResource {
   }
 
   /** `PUT /bankaccounts/{id}/lines/{line_id}` */
-  async updateLine(id: string | number, line_id: string | number, body: BankAccountsUpdateLineBody, options?: RequestOptions): Promise<number> {
+  async updateLine(id: string | number, line_id: string | number, body: BankAccountsUpdateLineBody, options?: RequestOptions): Promise<number | string> {
     return this.#http.request({ method: 'PUT', path: buildPath('/bankaccounts/{id}/lines/{line_id}', { id, line_id }), body }, options);
   }
 }

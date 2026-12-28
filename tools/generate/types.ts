@@ -58,6 +58,9 @@ const RETURN_OVERRIDES: Record<string, string> = {
   'Productlots.put': 'Productlot | false',
   'SupplierInvoices.put': 'FactureFournisseur | false',
   'SupplierOrders.put': 'CommandeFournisseur | false',
+  // Documented as int, but these pass the string of the database driver through.
+  'BankAccounts.updateLine': 'number | string',
+  'Tickets.postNewMessage': 'number | string',
   'Invoices.getTemplateInvoice': 'FactureRec',
   'Invoices.indexTemplateInvoices': 'FactureRec[]',
   'Orders.getLine': 'OrderLine',
@@ -115,8 +118,12 @@ export function inputType(phpType: string): string {
   );
 }
 
+/** Fields that Dolibarr documents as string but also returns as number. */
+const NUMERIC_FIELDS = new Set(['datem', 'remise_percent']);
+
 /** Type of an entity field. Dolibarr returns numbers both as numbers and as strings. */
-export function fieldType(phpType: string, entities: ReadonlySet<string>): string {
+export function fieldType(phpType: string, entities: ReadonlySet<string>, field = ''): string {
+  if (NUMERIC_FIELDS.has(field)) return 'number | string | null';
   const types = unionParts(phpType)
     .filter((part) => part !== 'null' && part !== "''")
     .flatMap((part) => {

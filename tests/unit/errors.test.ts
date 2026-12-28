@@ -39,6 +39,13 @@ test('maps a JSON error', async () => {
   assert.deepEqual(error.body, body);
 });
 
+test('shows the details Dolibarr adds to a message', async () => {
+  // RestException puts its details next to code and message, under numeric keys.
+  const body = { error: { code: 500, message: 'Error creating MO', 0: 'ErrorBadBom', 1: '', 2: 'ErrorBadBom', 3: 'Second' } };
+  const error = await apiError(json(body, 500));
+  assert.equal(error.message, 'GET /products/1: 500 Error creating MO (ErrorBadBom, Second)');
+});
+
 test('maps a plain text error', async () => {
   const text = 'API not found (failed to include API file)';
   const error = await apiError(html(text, 501));
