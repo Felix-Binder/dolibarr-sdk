@@ -91,7 +91,23 @@ Weiterleitungen führen zu einem Fehler, damit der API-Key nie an einen anderen 
 
 `thirdparties.list`, `webhook.list` und `documents.list` antworten mit 404, wenn nichts passt. `iterate` liefert dann einfach nichts.
 
-Werte im Pfad dürfen keinen `/` enthalten, und Dolibarr sperrt dort auch Zeichen wie `: ; ? # %`. Such solche Referenzen mit `list` und `sqlfilters`.
+Werte im Pfad dürfen keinen `/` enthalten, und Dolibarr sperrt dort auch Zeichen wie `: ; ? # %` und Klammern, also auch vorläufige Referenzen wie `(PROV12)`. Such solche Referenzen mit `list` und `sqlfilters`.
+
+### Bekannte Fehler in Dolibarr 23.0.3
+
+Diese Endpunkte scheitern in Dolibarr selbst, das SDK kann sie nicht reparieren:
+
+| Methode | Verhalten |
+| --- | --- |
+| `paiements.update`, `supplierProposals.update` | immer 500 |
+| `tasks.addTimeSpent` | immer 500, Zeiten lassen sich über die API nicht erfassen |
+| `warehouses.update`, `warehouses.delete` | immer 403 |
+| `thirdparties.getSalesRepresentatives` | immer 404 |
+| `projects.getByRefExt`, `proposals.getByRefExt` | finden nie etwas |
+| `users.…UserNotification` | Benachrichtigungen landen nicht beim Benutzer |
+| `expenseReports.updatePayment` | speichert, antwortet dann aber mit 404 oder einer fremden Spesenabrechnung |
+| `objectLinks.deleteByValues` | nur mit `notrigger: 1` |
+| `mos.produceAndConsumeAll` | 500 bei Aufträgen mit Komponenten; `mos.produceAndConsume` funktioniert |
 
 ## Dokumente
 
@@ -131,7 +147,9 @@ DOLIBARR_API_KEY=...
 DOLIBARR_TEST_ALLOW_WRITES=1
 ```
 
-Nur mit der letzten Zeile legen sie Datensätze an (`sdk-test-…`) und löschen sie wieder. Nie gegen eine produktive Instanz ausführen.
+Nur mit der letzten Zeile schreiben sie. `tests/live/full.test.ts` ruft dann jeden Endpunkt auf. Welche dabei scheitern dürfen und warum, steht in `tests/live/full/known.ts`.
+
+Die Tests löschen ihre Datensätze (`sdk…`) wieder. Pro Lauf bleiben ein Lager, ein Gehalt, Lagerbewegungen und automatische Agenda-Einträge zurück, weil die API sie nicht löscht. Nie gegen eine produktive Instanz ausführen.
 
 ### Neue Dolibarr-Version
 
