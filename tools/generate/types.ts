@@ -87,7 +87,7 @@ const OBJECT_TYPES = new Set(['Luracast\\Restler\\Data\\Obj', 'object', 'Object'
 const NUMBER = /^(int|integer|float|double)(<.*>)?$/;
 
 /** Splits a union at top level only: `array<int|string,X>|null` has two parts. */
-function unionParts(phpType: string): string[] {
+export function unionParts(phpType: string): string[] {
   const parts = [''];
   let depth = 0;
   for (const char of phpType.replace(/^\?(.+)$/, '$1|null')) {
